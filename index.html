@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <style>
+        body { font-family: sans-serif; display: flex; justify-content: center; margin-top: 50px; }
+        form { display: flex; flex-direction: column; width: 300px; gap: 10px; }
+        input, button { padding: 8px; font-size: 16px; }
+        #error-message { color: red; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <form id="login-form">
+        <h2>Login</h2>
+        <input type="email" id="email" placeholder="Email (e.g., eve.holt@reqres.in)" required>
+        <input type="password" id="password" placeholder="Password (e.g., cityslicka)" required>
+        <button type="submit">Submit</button>
+        <p id="error-message"></p>
+    </form>
+
+    <script src="app.js"></script>
+</body>
+</html>
