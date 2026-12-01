@@ -22,11 +22,7 @@ if (token) {
     document.getElementById('welcome-message').textContent = `Welcome, ${userEmail || 'User'}!`;
 
     // Fetch colors from the API
-    fetch('https://reqres.in/api/unknown', {
-        headers: {
-            'x-api-key': 'reqres-free-v1'
-        }
-    })
+    fetch('https://reqres.in/api/unknown')
     .then(response => response.json())
     .then(result => {
         const colorsContainer = document.getElementById('colors-container');
@@ -45,6 +41,12 @@ if (token) {
             const colorBox = document.createElement('div');
             colorBox.className = 'color-box';
             colorBox.style.backgroundColor = item.color;
+
+            // Add hex code text that appears on hover
+            const hexText = document.createElement('span');
+            hexText.className = 'hex-overlay';
+            hexText.textContent = item.color;
+            colorBox.appendChild(hexText);
 
             // Assemble card
             card.appendChild(name);
@@ -70,12 +72,3 @@ if (token) {
         window.location.href = 'index.html';
     });
 }
-const colorBox = document.createElement('div');
-colorBox.className = 'color-box';
-colorBox.style.backgroundColor = item.color;
-
-// Add hex code text that appears on hover
-const hexText = document.createElement('span');
-hexText.className = 'hex-overlay';
-hexText.textContent = item.color;
-colorBox.appendChild(hexText);
